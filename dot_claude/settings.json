@@ -12,24 +12,6 @@
   "hooks": {
     "SessionStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'SessionStart'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "^(startup|resume|clear|compact|fork)$",
         "hooks": [
           {
@@ -52,15 +34,6 @@
     ],
     "SubagentStart": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "tldraw-offline",
         "hooks": [
           {
@@ -79,65 +52,9 @@
             "timeout": 5
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'UserPromptSubmit'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'PreToolUse'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'PostToolUse'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      },
       {
         "matcher": "Edit|Write",
         "hooks": [
@@ -150,70 +67,12 @@
         ]
       }
     ],
-    "PostToolUseFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'PostToolUseFailure'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'PermissionRequest'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 310
-          }
-        ]
-      }
-    ],
     "Notification": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "[ ! -x \"$HOME/.cargo/bin/agentop\" ] || \"$HOME/.cargo/bin/agentop\" hook --notify --sound",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'Notification'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -233,47 +92,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'Stop'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "[ ! -f \"$HOME/.claude/skills/impeccable/scripts/impeccable\" ] || \"$HOME/.claude/skills/impeccable/scripts/impeccable\" hook",
             "timeout": 30,
             "statusMessage": "Design deep pass"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'StopFailure'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
           }
         ]
       }
@@ -284,57 +105,6 @@
           {
             "type": "command",
             "command": "[ ! -x \"$HOME/.cargo/bin/agentop\" ] || \"$HOME/.cargo/bin/agentop\" hook",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ ! -f \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" ] || bash \"$HOME/.local/lib/zellij-agent-manager/scripts/adapters/claude.sh\" 'SessionEnd'",
-            "timeout": 3
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PermissionDenied": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "ElicitationResult": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "! command -v tuios >/dev/null || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
