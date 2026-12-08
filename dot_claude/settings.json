@@ -13,7 +13,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node '/Users/nikhilsharma/skills/tldraw-offline/inject-server-context.mjs' SubagentStart"
+            "command": "[ ! -f \"$HOME/skills/tldraw-offline/inject-server-context.mjs\" ] || node \"$HOME/skills/tldraw-offline/inject-server-context.mjs\" SubagentStart"
           }
         ]
       }
@@ -53,7 +53,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -62,7 +62,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentop hook"
+            "command": "! command -v agentop >/dev/null 2>&1 || agentop hook"
           }
         ]
       }
@@ -72,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -83,7 +83,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 310
           }
         ]
@@ -94,7 +94,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -105,7 +105,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -116,7 +116,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -127,7 +127,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -138,7 +138,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -147,7 +147,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentop hook"
+            "command": "! command -v agentop >/dev/null 2>&1 || agentop hook"
           }
         ]
       }
@@ -157,7 +157,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -166,7 +166,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentop hook"
+            "command": "! command -v agentop >/dev/null 2>&1 || agentop hook"
           }
         ]
       }
@@ -176,7 +176,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -187,7 +187,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -196,7 +196,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentop hook"
+            "command": "! command -v agentop >/dev/null 2>&1 || agentop hook"
           }
         ]
       }
@@ -206,7 +206,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "tuios agent-hook claude-code --integration 3",
+            "command": "! command -v tuios >/dev/null 2>&1 || tuios agent-hook claude-code --integration 3",
             "timeout": 5
           }
         ]
@@ -215,7 +215,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "bash /Users/nikhilsharma/.claude/statusline-command.sh"
+    "command": "bash \"$HOME/.claude/statusline-command.sh\""
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
