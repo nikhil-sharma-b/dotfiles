@@ -389,6 +389,8 @@ enabled = true
 ## command or runs part of it as a separate one.
 [threads.resume]
 # claude = "claude --resume {id}"
+# cc is a fish alias, so this only works from the Ctrl+T picker
+claude = "cc --resume {id}"
 # codex = "codex resume {id}"
 # grok = "grok --resume {id}"
 # opencode = "opencode --session {id}"
