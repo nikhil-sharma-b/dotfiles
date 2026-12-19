@@ -11,6 +11,9 @@ return {
         typescript = { "oxfmt", "prettier" },
         typescriptreact = { "oxfmt", "prettier" },
         json = { "oxfmt", "prettier" },
+        css = { "oxfmt", "prettier" },
+        scss = { "oxfmt", "prettier" },
+        less = { "oxfmt", "prettier" },
       },
       formatters = {
         oxfmt = {

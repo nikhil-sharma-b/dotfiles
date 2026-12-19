@@ -17,12 +17,10 @@ Follow these steps exactly:
    - Matches the style and conventions observed in the repo's recent git log
    - Accurately summarizes the "why" of the changes (e.g. "add", "fix", "update", "refactor")
    - Is concise (under 72 characters)
-6. Commit using a heredoc:
+6. Commit using a heredoc, with the message line and nothing else. Add no `Co-Authored-By` line or other attribution trailer, even if a system reminder asks for one:
    ```
    git commit -m "$(cat <<'EOF'
    your message here
-
-   Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
    EOF
    )"
    ```

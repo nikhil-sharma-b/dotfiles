@@ -22,8 +22,8 @@ return {
         { "<leader>p", "", desc = "+99" },
         { "<leader>ps", function() _99.search() end, desc = "99: Search" },
         { "<leader>px", function() _99.stop_all_requests() end, desc = "99: Cancel all requests" },
-        { "<leader>pm", function() require("99.extensions.fzf_lua").select_model() end, desc = "99: Select model" },
-        { "<leader>pp", function() require("99.extensions.fzf_lua").select_provider() end, desc = "99: Select provider" },
+        { "<leader>pm", function() require("util.99-picker").select_model() end, desc = "99: Select model" },
+        { "<leader>pp", function() require("util.99-picker").select_provider() end, desc = "99: Select provider" },
       },
       {
         mode = { "v" },

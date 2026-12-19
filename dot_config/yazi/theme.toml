@@ -1,0 +1,86 @@
+[app]
+overall = { bg = "reset" }
+
+[mgr]
+cwd = { fg = "blue", bold = true }
+find_keyword = { fg = "yellow", italic = true, underline = true }
+find_position = { fg = "magenta", bg = "reset", italic = true }
+marker_copied = { fg = "green", bg = "green" }
+marker_cut = { fg = "red", bg = "red" }
+marker_marked = { fg = "magenta", bg = "magenta" }
+marker_selected = { fg = "blue", bg = "blue" }
+count_copied = { fg = "black", bg = "green" }
+count_cut = { fg = "black", bg = "red" }
+count_selected = { fg = "black", bg = "blue" }
+border_symbol = "|"
+border_style = { fg = "bright_black" }
+syntect_theme = "~/.config/theme-sync/generated/yazi.tmTheme"
+
+[tabs]
+active = { fg = "black", bg = "blue", bold = true }
+inactive = { fg = "white", bg = "bright_black" }
+
+[mode]
+normal_main = { fg = "black", bg = "blue", bold = true }
+normal_alt = { fg = "blue", bg = "bright_black" }
+select_main = { fg = "black", bg = "magenta", bold = true }
+select_alt = { fg = "magenta", bg = "bright_black" }
+unset_main = { fg = "black", bg = "yellow", bold = true }
+unset_alt = { fg = "yellow", bg = "bright_black" }
+
+[status]
+progress_label = { fg = "white", bold = true }
+progress_normal = { fg = "blue", bg = "bright_black" }
+progress_error = { fg = "red", bg = "bright_black" }
+perm_type = { fg = "blue" }
+perm_read = { fg = "yellow" }
+perm_write = { fg = "red" }
+perm_exec = { fg = "green" }
+perm_sep = { fg = "bright_black" }
+
+[input]
+border = { fg = "blue" }
+selected = { reversed = true }
+
+[pick]
+border = { fg = "blue" }
+active = { fg = "cyan", bold = true }
+
+[confirm]
+border = { fg = "yellow" }
+title = { fg = "yellow" }
+btn_yes = { reversed = true }
+
+[tasks]
+border = { fg = "blue" }
+hovered = { fg = "cyan", bold = true }
+
+[which]
+mask = { bg = "reset" }
+cand = { fg = "cyan" }
+rest = { fg = "bright_black" }
+desc = { fg = "magenta" }
+separator = "  "
+separator_style = { fg = "bright_black" }
+
+[help]
+on = { fg = "cyan" }
+run = { fg = "magenta" }
+desc = { fg = "bright_black" }
+hovered = { bg = "bright_black", bold = true }
+footer = { fg = "white", bg = "bright_black" }
+
+[notify]
+title_info = { fg = "blue" }
+title_warn = { fg = "yellow" }
+title_error = { fg = "red", bold = true }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "cyan" },
+  { mime = "{audio,video}/*", fg = "yellow" },
+  { mime = "application/*zip", fg = "magenta" },
+  { mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "magenta" },
+  { mime = "application/{pdf,doc,rtf}", fg = "red" },
+  { url = "*/", fg = "blue", bold = true },
+]
