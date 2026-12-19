@@ -91,6 +91,11 @@ if type -q zoxide
     zoxide init --cmd cd fish | source
 end
 
+# atuin (shell history, takes Ctrl+R from fzf.fish)
+if status is-interactive; and type -q atuin
+    atuin init fish | source
+end
+
 # Starship prompt
 if type -q starship
     starship init fish | source

@@ -1,0 +1,13 @@
+# ANSI colours, so atuin follows whatever theme the terminal uses
+[theme]
+name = "terminal"
+
+[colors]
+AlertInfo = "@dark_green"
+AlertWarn = "@dark_yellow"
+AlertError = "@dark_cyan"
+Annotation = "@dark_grey"
+Guidance = "@dark_grey"
+Important = "@dark_cyan"
+Title = "@dark_cyan"
+Muted = "@dark_grey"
