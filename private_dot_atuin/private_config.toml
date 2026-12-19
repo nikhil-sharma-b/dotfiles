@@ -29,7 +29,7 @@ auto_sync = false
 
 ## which search mode to use for interactive search
 ## possible values: prefix, fulltext, fuzzy, daemon-fuzzy
-# search_mode = "fuzzy"
+search_mode = "daemon-fuzzy"
 
 ## which keys `atuin init` binds to interactive search
 # bind_ctrl_r = true
@@ -275,11 +275,11 @@ enter_accept = false
 
 [daemon]
 ## Enables using the daemon to sync.
-# enabled = false
+enabled = true
 
 ## Automatically start and manage the daemon when needed.
 ## Not compatible with `systemd_socket = true`.
-# autostart = false
+autostart = true
 
 ## How often the daemon should sync in seconds
 # sync_frequency = 300
@@ -350,7 +350,7 @@ name = "terminal"
 
 ## Capture threads into the encrypted record store, and sync them like your history.
 ## `atuin setup --only --threads --daemon` turns this on, with the daemon it needs.
-# enabled = false
+enabled = true
 
 ## Also capture what each tool call was given and returned (commands and their output,
 ## files read and written), with secrets redacted. Off keeps only each tool's name.
