@@ -176,3 +176,10 @@ source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
 # opencode
 fish_add_path $HOME/.opencode/bin
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/nikhilsharma/.local/bin" $PATH
+
+# Pi
+fish_add_path "/Users/nikhilsharma/.local/share/fnm/node-versions/v24.20.0/installation/bin"
