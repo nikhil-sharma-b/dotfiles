@@ -1,0 +1,17 @@
+# Ctrl+T thread picker only (see fish config); Ctrl+R keeps terminal.toml
+[theme]
+name = "threads"
+parent = "terminal"
+
+[colors]
+AlertInfo = "@dark_green"
+AlertWarn = "@dark_yellow"
+AlertError = "@dark_red"
+# borders, details, tree lines
+Annotation = "@dark_grey"
+# selected thread
+Guidance = "@dark_cyan"
+# day headings, active filter
+Important = "@dark_blue"
+Title = "@dark_blue"
+Muted = "@dark_grey"

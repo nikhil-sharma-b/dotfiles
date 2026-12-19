@@ -94,6 +94,28 @@ end
 # atuin (shell history, takes Ctrl+R from fzf.fish)
 if status is-interactive; and type -q atuin
     atuin init fish | source
+
+    # Ctrl+T: own theme, and emacs keys so Esc closes the picker (in vi mode, Esc switches to
+    # normal mode, which draws a white selection bar). Otherwise the same as _atuin_ai_resume.
+    function _atuin_threads_picker
+        set -l picked (ATUIN_SHELL=fish ATUIN_QUERY=(commandline -b) ATUIN_THEME__NAME=threads \
+            atuin threads resume --shell-widget --keymap-mode=emacs 3>&1 1>&2 2>&3 3>&- | string collect)
+        set -l picker_status $pipestatus[1]
+        set picked (string trim -- $picked | string collect)
+
+        if test "$picker_status" -ne 0
+            test -n "$picked"; and printf '%s\n' "$picked" >&2
+        else if string match --quiet '__atuin_accept__:*' "$picked"
+            commandline -r (string replace "__atuin_accept__:" "" -- "$picked" | string collect)
+            commandline -f repaint execute
+            return
+        else if test -n "$picked"
+            commandline -r "$picked"
+        end
+        commandline -f repaint
+    end
+    bind --mode default ctrl-t _atuin_threads_picker
+    bind --mode insert ctrl-t _atuin_threads_picker
 end
 
 # Starship prompt
