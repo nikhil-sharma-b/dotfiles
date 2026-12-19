@@ -23,7 +23,7 @@ export PATH="$PATH:$HOME/.lmstudio/bin"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-alias cc="$HOME/.local/bin/claude --dangerously-skip-permissions --plugin-dir ~/.claude/plugins/codex-commit"
+alias cc="$HOME/.local/bin/claude --dangerously-skip-permissions"
 alias co="codex --dangerously-bypass-approvals-and-sandbox"
 export PATH="/Applications/Windsurf.app/Contents/Resources/app/bin:$PATH"
 
