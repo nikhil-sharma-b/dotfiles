@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 
+GHOSTTY_APP_BINARY = "/Applications/Ghostty.app/Contents/MacOS/ghostty"
 HEX_COLOR = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
 
@@ -47,11 +48,12 @@ def find_theme(theme_name, config_home):
     user_theme = config_home / "ghostty" / "themes" / theme_name
     if user_theme.is_file():
         return user_theme
-    if not shutil.which("ghostty"):
+    ghostty = shutil.which("ghostty") or shutil.which(GHOSTTY_APP_BINARY)
+    if not ghostty:
         raise RuntimeError(f"Ghostty is required to find theme: {theme_name}")
 
     result = subprocess.run(
-        ["ghostty", "+list-themes", "--plain", "--path"],
+        [ghostty, "+list-themes", "--plain", "--path"],
         check=True,
         capture_output=True,
         text=True,
