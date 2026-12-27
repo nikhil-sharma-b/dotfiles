@@ -1,5 +1,5 @@
 # Git
-- Commit messages: single-line subject, then a blank line and the trailer `Co-Authored-By: opencode <noreply@opencode.ai>`. Nothing else in the body.
+- Commit messages: single-line subject, then a blank line and the trailer `Co-Authored-By: opencode`. Nothing else in the body.
 
 
 # Response format
