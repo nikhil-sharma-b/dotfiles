@@ -1,7 +1,4 @@
-function theme --description "Select a Ghostty theme and sync terminal tools"
-    ghostty +list-themes
-    or return
-
+function theme --description "Sync terminal tools with the theme selected in Rex"
     theme-sync
     or return
 

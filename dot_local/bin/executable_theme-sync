@@ -2,6 +2,7 @@
 
 import argparse
 import html
+import json
 import os
 import re
 import shutil
@@ -11,7 +12,10 @@ import tempfile
 from pathlib import Path
 
 
-GHOSTTY_APP_BINARY = "/Applications/Ghostty.app/Contents/MacOS/ghostty"
+REX_DOMAIN = "com.superlogical.rex"
+REX_THEMES = Path(
+    "/Applications/Rex.app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json"
+)
 HEX_COLOR = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
 
@@ -29,93 +33,53 @@ def atomic_write(path, content):
     temporary.replace(path)
 
 
-def selected_theme(selection_file):
-    if not selection_file.is_file():
-        raise RuntimeError("No Ghostty theme selected. Run `theme` and press `w` to save one.")
-
-    for raw_line in selection_file.read_text().splitlines():
-        key, separator, value = raw_line.partition("=")
-        if separator and key.strip() == "theme":
-            value = value.strip().strip('"')
-            if value:
-                if value.startswith(("dark:", "light:")):
-                    raise RuntimeError("Separate light/dark Ghostty theme pairs are not supported")
-                return value
-    raise RuntimeError(f"No theme entry found in {selection_file}")
+def read_default(*args):
+    result = subprocess.run(["defaults", "read", *args], capture_output=True, text=True, check=False)
+    return result.stdout.strip() if result.returncode == 0 else None
 
 
-def find_theme(theme_name, config_home):
-    user_theme = config_home / "ghostty" / "themes" / theme_name
-    if user_theme.is_file():
-        return user_theme
-    ghostty = shutil.which("ghostty") or shutil.which(GHOSTTY_APP_BINARY)
-    if not ghostty:
-        raise RuntimeError(f"Ghostty is required to find theme: {theme_name}")
-
-    result = subprocess.run(
-        [ghostty, "+list-themes", "--plain", "--path"],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    pattern = re.compile(r"^(.*) \([^()]+\) (/.+)$")
-    for line in result.stdout.splitlines():
-        match = pattern.match(line)
-        if match and match.group(1) == theme_name:
-            path = Path(match.group(2))
-            if path.is_file():
-                return path
-    raise RuntimeError(f"Ghostty theme not found: {theme_name}")
+def selected_theme():
+    appearance = read_default(REX_DOMAIN, "Workspace.appearance")
+    if appearance not in {"dark", "light"}:
+        appearance = "dark" if read_default("-g", "AppleInterfaceStyle") == "Dark" else "light"
+    theme_id = read_default(REX_DOMAIN, f"Workspace.{appearance}ThemeID")
+    if not theme_id:
+        raise RuntimeError(f"No {appearance} theme selected in Rex")
+    return theme_id
 
 
-def parse_theme(path):
+def load_theme(theme_id):
+    if not REX_THEMES.is_file():
+        raise RuntimeError(f"Rex themes not found: {REX_THEMES}")
+    for theme in json.loads(REX_THEMES.read_text()):
+        if theme["id"] == theme_id:
+            return theme["name"], *parse_theme(theme)
+    raise RuntimeError(f"Not a built-in Rex theme: {theme_id}")
+
+
+def parse_theme(theme):
+    source = theme["source"]
+    keys = {
+        "background": "background",
+        "foreground": "foreground",
+        "cursor-color": "cursor",
+        "cursor-text": "cursorText",
+        "selection-background": "selectionBackground",
+        "selection-foreground": "selectionForeground",
+    }
     colors = {}
-    palette = {}
-    for raw_line in path.read_text().splitlines():
-        key, separator, value = raw_line.partition("=")
-        if not separator:
-            continue
-        key = key.strip()
-        value_parts = value.strip().split()
-        if not value_parts:
-            continue
-        value = value_parts[0]
-        if key == "palette":
-            index, palette_separator, color = value.partition("=")
-            normalized = normalize_color(color)
-            try:
-                palette_index = int(index, 0)
-            except ValueError:
-                continue
-            if palette_separator and normalized:
-                palette[palette_index] = normalized
-        elif key in {
-            "background",
-            "foreground",
-            "cursor-color",
-            "cursor-text",
-            "selection-background",
-            "selection-foreground",
-        }:
-            normalized = normalize_color(value)
-            if normalized:
-                colors[key] = normalized
+    for key, source_key in keys.items():
+        color = normalize_color(source.get(source_key) or "")
+        if color:
+            colors[key] = color
+    palette = {index: normalize_color(color) for index, color in enumerate(source["ansi"][:16])}
+    if len(palette) < 16 or None in palette.values() or not {"background", "foreground"} <= colors.keys():
+        raise RuntimeError(f"Theme {theme['name']} lacks required colors")
 
-    missing = [str(index) for index in range(16) if index not in palette]
-    if missing or "background" not in colors or "foreground" not in colors:
-        details = []
-        if missing:
-            details.append("palette " + ", ".join(missing))
-        if "background" not in colors:
-            details.append("background")
-        if "foreground" not in colors:
-            details.append("foreground")
-        raise RuntimeError(f"Theme {path.name} lacks required colors: {'; '.join(details)}")
-
-    colors["cursor-color"] = colors.get("cursor-color", colors["foreground"])
-    colors["cursor-text"] = colors.get("cursor-text", colors["background"])
-    colors["selection-background"] = colors.get("selection-background", palette[8])
-    colors["selection-foreground"] = colors.get("selection-foreground", colors["foreground"])
+    colors.setdefault("cursor-color", colors["foreground"])
+    colors.setdefault("cursor-text", colors["background"])
+    colors.setdefault("selection-background", palette[8])
+    colors.setdefault("selection-foreground", colors["foreground"])
     return colors, palette
 
 
@@ -391,28 +355,14 @@ def reload_tools(generated):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Sync terminal tool colors from a Ghostty theme")
-    parser.add_argument("theme", nargs="?", help="Ghostty theme name; omit to use Ghostty's saved selection")
+    parser = argparse.ArgumentParser(description="Sync terminal tool colors from the theme selected in Rex")
     parser.add_argument("--config-home", type=Path, default=Path.home() / ".config", help=argparse.SUPPRESS)
-    parser.add_argument("--selection-file", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--no-reload", action="store_true", help="Generate files without reloading tools")
     args = parser.parse_args()
 
     config_home = args.config_home.expanduser()
-    if args.selection_file:
-        selection_file = args.selection_file.expanduser()
-    elif config_home == Path.home() / ".config":
-        selection_file = Path.home() / "Library/Application Support/com.mitchellh.ghostty/auto/theme.ghostty"
-    else:
-        selection_file = config_home / "ghostty" / "auto" / "theme.ghostty"
     generated = config_home / "theme-sync" / "generated"
-
-    theme_name = args.theme or selected_theme(selection_file)
-    theme_path = find_theme(theme_name, config_home)
-    colors, palette = parse_theme(theme_path)
-
-    if args.theme:
-        atomic_write(selection_file, f"theme = {theme_name}\n")
+    theme_name, colors, palette = load_theme(selected_theme())
 
     outputs = {
         generated / "kitty.conf": generate_kitty(colors, palette),
@@ -430,7 +380,7 @@ def main():
     reloaded = [] if args.no_reload else reload_tools(generated)
     suffix = f"; reloaded {', '.join(reloaded)}" if reloaded else ""
     print(f"Applied {theme_name}{suffix}")
-    print("Reload Ghostty with Cmd+Shift+,; restart Kitty, LazyGit, and Yazi if open.")
+    print("Restart Kitty, LazyGit, and Yazi if open.")
 
 
 if __name__ == "__main__":

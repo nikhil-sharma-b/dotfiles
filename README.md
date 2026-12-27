@@ -75,18 +75,12 @@ Waybar changes, run `omarchy restart waybar`.
 
 ## macOS terminal themes
 
-Run `theme` from Fish to open Ghostty's theme preview. Press `Enter` on the
-highlighted theme, then press `w` to save and exit the preview. The wrapper
-generates matching colors for Kitty, Neovim, LazyGit, Yazi, Tmux, fzf, and
-bat.
-
-Use a theme non-interactively with:
-
-```bash
-theme-sync "Catppuccin Mocha"
-```
+Rex is the source of truth. Pick a built-in theme with Rex's `Change Theme…`
+action, then run `theme` from Fish to generate matching colors for Kitty,
+Neovim, LazyGit, Yazi, Tmux, fzf, and bat. `chezmoi apply` also syncs them.
+Custom and imported Rex themes are not supported.
 
 Tmux reloads automatically when its server is running. Neovim watches its
-generated colorscheme. Reload Ghostty with `Cmd+Shift+,`; restart open Kitty,
-LazyGit, and Yazi instances. Generated runtime files live under
-`~/.config/theme-sync/` and are not managed by chezmoi.
+generated colorscheme. Restart open Kitty, LazyGit, and Yazi instances.
+Generated runtime files live under `~/.config/theme-sync/` and are not managed
+by chezmoi.

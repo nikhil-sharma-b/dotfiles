@@ -31,7 +31,7 @@ set -gx GIT_EDITOR nvim
 set -gx GPG_TTY (tty)
 set fish_greeting ""
 
-# Terminal tool theme generated from the selected Ghostty theme.
+# Terminal tool theme generated from the selected Rex theme.
 set -l theme_env "$HOME/.config/theme-sync/generated/fish.fish"
 if test -r "$theme_env"
     source "$theme_env"
