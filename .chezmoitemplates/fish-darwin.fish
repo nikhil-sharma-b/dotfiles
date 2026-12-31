@@ -20,7 +20,7 @@ abbr -a tl "tmux ls"
 alias vim="nvim"
 alias cat="bat --style=numbers --paging=never"
 alias claude="$HOME/.local/bin/claude"
-alias cc="$HOME/.local/bin/claude --dangerously-skip-permissions"
+alias cc="$HOME/.local/bin/claude --permission-mode auto"
 alias co="codex --dangerously-bypass-approvals-and-sandbox"
 alias oc="opencode"
 

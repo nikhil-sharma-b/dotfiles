@@ -6,7 +6,7 @@ if status is-interactive
     alias oc="opencode"
     alias lg="lazygit"
     alias q="exit"
-    alias cc="claude --dangerously-skip-permissions"
+    alias cc="claude --permission-mode auto"
 
     abbr -a tl "tmux ls"
     abbr -a ta "tmux a -t"
